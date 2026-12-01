@@ -39,7 +39,6 @@ int main() {
         printf("7. Exit\n");
         printf("\n");
         printf("Enter your choice (1-7): ");
-        printf("Enter your choice (1-7): ");
 
         if (scanf("%d", &choice) != 1) {
             choice = -1;
@@ -128,7 +127,7 @@ int main() {
                     printf("\nPass storage is full! Cannot issue more passes.\n");
                 } else {
                     char tempName[50];
-                    int catChoice, routeChoice, planChoice;
+                    int catChoice = -1, routeChoice = -1, planChoice = -1;
                     float discountRate = 0.0, monthlyCost, totalCost;
                     int len;
 
@@ -148,71 +147,86 @@ int main() {
                         printf("2. Student (12.5%% Discount)\n");
                         printf("3. Senior Citizen (20%% Discount)\n");
                         printf("Enter category (1-3): ");
-                        scanf("%d", &catChoice);
-                        while (getchar() != '\n');
 
-                        for (i = 0; i < MAX_ROUTES; i++) {
-                            printf("%d. %s (Single Fare: Rs. %.2f)\n",
-                                   i + 1, routeNames[i], routeFare[i]);
+                        if (scanf("%d", &catChoice) != 1) {
+                            catChoice = -1;
                         }
-                        printf("Select Route (1-%d): ", MAX_ROUTES);
-                        scanf("%d", &routeChoice);
                         while (getchar() != '\n');
 
-                        if (routeChoice < 1 || routeChoice > MAX_ROUTES) {
-                            printf("Invalid route selected! Pass creation cancelled.\n");
+                        if (catChoice < 1 || catChoice > 3) {
+                            printf("Invalid category selected! Pass creation cancelled.\n");
                         } else {
-                            printf("Select Pass Plan:\n");
-                            printf("1. Monthly Pass (30 Days)\n");
-                            printf("2. Single Trip\n");
-                            printf("Enter plan (1-2): ");
-                            scanf("%d", &planChoice);
+                            for (i = 0; i < MAX_ROUTES; i++) {
+                                printf("%d. %s (Single Fare: Rs. %.2f)\n",
+                                       i + 1, routeNames[i], routeFare[i]);
+                            }
+                            printf("Select Route (1-%d): ", MAX_ROUTES);
+                            if (scanf("%d", &routeChoice) != 1) {
+                                routeChoice = -1;
+                            }
                             while (getchar() != '\n');
 
-                            switch (catChoice) {
-                                case 2:
-                                    strcpy(passengerCategory[passCount], "Student");
-                                    discountRate = 0.125;
-                                    break;
-                                case 3:
-                                    strcpy(passengerCategory[passCount], "Senior");
-                                    discountRate = 0.20;
-                                    break;
-                                default:
-                                    strcpy(passengerCategory[passCount], "General");
-                                    discountRate = 0.0;
-                                    break;
+                            if (routeChoice < 1 || routeChoice > MAX_ROUTES) {
+                                printf("Invalid route selected! Pass creation cancelled.\n");
+                            } else {
+                                printf("Select Pass Plan:\n");
+                                printf("1. Monthly Pass (30 Days)\n");
+                                printf("2. Single Trip\n");
+                                printf("Enter plan (1-2): ");
+                                if (scanf("%d", &planChoice) != 1) {
+                                    planChoice = -1;
+                                }
+                                while (getchar() != '\n');
+
+                                if (planChoice != 1 && planChoice != 2) {
+                                    printf("Invalid plan selected! Pass creation cancelled.\n");
+                                } else {
+                                    switch (catChoice) {
+                                        case 1:
+                                            strcpy(passengerCategory[passCount], "General");
+                                            discountRate = 0.0;
+                                            break;
+                                        case 2:
+                                            strcpy(passengerCategory[passCount], "Student");
+                                            discountRate = 0.125;
+                                            break;
+                                        case 3:
+                                            strcpy(passengerCategory[passCount], "Senior");
+                                            discountRate = 0.20;
+                                            break;
+                                    }
+
+                                    monthlyCost = routeFare[routeChoice - 1] * 30.0;
+
+                                    switch (planChoice) {
+                                        case 1:
+                                            passDays[passCount] = 30;
+                                            totalCost = monthlyCost * (1.0 - discountRate);
+                                            break;
+                                        case 2:
+                                            passDays[passCount] = 1;
+                                            totalCost = (monthlyCost / 30) * (1.0 - discountRate);
+                                            break;
+                                    }
+
+                                    sprintf(passID[passCount], "BP%d", 101 + passCount);
+                                    strcpy(passengerName[passCount], tempName);
+                                    passRoute[passCount] = routeChoice - 1;
+                                    passAmount[passCount] = totalCost;
+                                    strcpy(passStatus[passCount], "Active");
+
+                                    printf("\n--- BUS PASS ISSUED SUCCESSFULLY ---\n");
+                                    printf("Pass ID        : %s\n", passID[passCount]);
+                                    printf("Name           : %s\n", passengerName[passCount]);
+                                    printf("Category       : %s\n", passengerCategory[passCount]);
+                                    printf("Route          : %s\n", routeNames[passRoute[passCount]]);
+                                    printf("Validity       : %d Days\n", passDays[passCount]);
+                                    printf("Amount Paid    : Rs. %.2f\n", passAmount[passCount]);
+                                    printf("Status         : %s\n", passStatus[passCount]);
+                                    printf("\n");
+                                    passCount++;
+                                }
                             }
-
-                            monthlyCost = routeFare[routeChoice - 1] * 30.0;
-
-                            switch (planChoice) {
-                                case 2:
-                                    passDays[passCount] = 1;
-                                    totalCost = (monthlyCost / 30) * (1.0 - discountRate);
-                                    break;
-                                default:
-                                    passDays[passCount] = 30;
-                                    totalCost = monthlyCost * (1.0 - discountRate);
-                                    break;
-                            }
-
-                            sprintf(passID[passCount], "BP%d", 101 + passCount);
-                            strcpy(passengerName[passCount], tempName);
-                            passRoute[passCount] = routeChoice - 1;
-                            passAmount[passCount] = totalCost;
-                            strcpy(passStatus[passCount], "Active");
-
-                            printf("\n--- BUS PASS ISSUED SUCCESSFULLY ---\n");
-                            printf("Pass ID        : %s\n", passID[passCount]);
-                            printf("Name           : %s\n", passengerName[passCount]);
-                            printf("Category       : %s\n", passengerCategory[passCount]);
-                            printf("Route          : %s\n", routeNames[passRoute[passCount]]);
-                            printf("Validity       : %d Days\n", passDays[passCount]);
-                            printf("Amount Paid    : Rs. %.2f\n", passAmount[passCount]);
-                            printf("Status         : %s\n", passStatus[passCount]);
-                            printf("\n");
-                            passCount++;
                         }
                     }
                     printf("\n---------------------------------------------------\n");
