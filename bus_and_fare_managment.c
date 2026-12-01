@@ -39,7 +39,11 @@ int main() {
         printf("7. Exit\n");
         printf("\n");
         printf("Enter your choice (1-7): ");
-        scanf("%d", &choice);
+        printf("Enter your choice (1-7): ");
+
+        if (scanf("%d", &choice) != 1) {
+            choice = -1;
+        }
         while (getchar() != '\n');
 
         switch (choice) {
@@ -225,7 +229,7 @@ int main() {
                     int len;
 
                     printf("\n--- SEARCH / VERIFY BUS PASS ---\n");
-                    printf("Enter Pass ID (e.g., BP101): ");
+                    printf("Enter Pass ID: ");
                     fgets(searchID, sizeof(searchID), stdin);
                     len = strlen(searchID);
                     if (len > 0 && searchID[len - 1] == '\n') {
@@ -266,7 +270,7 @@ int main() {
                     float discountRate = 0.0, renewalCost;
 
                     printf("\n--- RENEW BUS PASS ---\n");
-                    printf("Enter Pass ID to renew (e.g., BP101): ");
+                    printf("Enter Pass ID to renew: ");
                     fgets(searchID, sizeof(searchID), stdin);
                     len = strlen(searchID);
                     if (len > 0 && searchID[len - 1] == '\n') {
