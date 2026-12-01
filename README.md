@@ -28,51 +28,59 @@
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>1. Main Menu</strong><br /><br />
-      <img src="Screenshots/s1.png" alt="Main Menu screen showing options 1 to 7" /><br />
-      <sub>Program startup displaying the 7-option main menu.</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <strong>2. View Bus Routes &amp; Fare Chart</strong><br /><br />
-      <img src="Screenshots/s2.png" alt="Bus routes and standard fare chart output" /><br />
-      <sub>Displays all 5 predefined routes with distances and fares.</sub>
+    <td align="center">
+      <strong>1. Main Menu</strong><br />
+      <sub>Program startup displaying the 7-option main menu.</sub><br /><br />
+      <img src="Screenshots/s1.png" alt="Main Menu screen showing options 1 to 7" width="85%" />
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>3. Calculate Single Trip Fare</strong><br /><br />
-      <img src="Screenshots/s3.png" alt="Single trip fare calculation receipt with Senior Citizen discount" /><br />
-      <sub>Ticket receipt for 2 tickets with a 20% Senior Citizen discount.</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <strong>4. Issue New Bus Pass</strong><br /><br />
-      <img src="Screenshots/s4.png" alt="Issuing a new 30-day Student bus pass BP101" /><br />
-      <sub>Issues a 30-day Student pass (<code>BP101</code>) with a 12.5% discount.</sub>
+    <td align="center">
+      <strong>2. View Bus Routes &amp; Fare Chart</strong><br />
+      <sub>Displays all 5 predefined routes with distances and fares.</sub><br /><br />
+      <img src="Screenshots/s2.png" alt="Bus routes and standard fare chart output" width="85%" />
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>5. Search / Verify Bus Pass</strong><br /><br />
-      <img src="Screenshots/s5.png" alt="Searching and verifying bus pass BP101" /><br />
-      <sub>Verifies pass <code>BP101</code> and displays holder and validity details.</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <strong>6. Renew Existing Bus Pass</strong><br /><br />
-      <img src="Screenshots/s6.png" alt="Renewing bus pass BP101 for 30 additional days" /><br />
-      <sub>Extends <code>BP101</code> validity from 30 days to 60 days.</sub>
+    <td align="center">
+      <strong>3. Calculate Single Trip Fare</strong><br />
+      <sub>Ticket receipt for 2 tickets with a 20% Senior Citizen discount.</sub><br /><br />
+      <img src="Screenshots/s3.png" alt="Single trip fare calculation receipt with Senior Citizen discount" width="85%" />
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>7. View All Issued Bus Passes</strong><br /><br />
-      <img src="Screenshots/s7.png" alt="Summary table of all issued bus passes and total revenue" /><br />
-      <sub>Tabular report of issued passes and cumulative revenue.</sub>
+    <td align="center">
+      <strong>4. Issue New Bus Pass</strong><br />
+      <sub>Issues a 30-day Student pass (<code>BP101</code>) with a 12.5% discount.</sub><br /><br />
+      <img src="Screenshots/s4.png" alt="Issuing a new 30-day Student bus pass BP101" width="85%" />
     </td>
-    <td width="50%" align="center" valign="top">
-      <strong>8. Exit</strong><br /><br />
-      <img src="Screenshots/s8.png" alt="Program exit screen with goodbye message" /><br />
-      <sub>Clean exit confirmation message on choosing option 7.</sub>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>5. Search / Verify Bus Pass</strong><br />
+      <sub>Verifies pass <code>BP101</code> and displays holder and validity details.</sub><br /><br />
+      <img src="Screenshots/s5.png" alt="Searching and verifying bus pass BP101" width="85%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>6. Renew Existing Bus Pass</strong><br />
+      <sub>Extends <code>BP101</code> validity from 30 days to 60 days.</sub><br /><br />
+      <img src="Screenshots/s6.png" alt="Renewing bus pass BP101 for 30 additional days" width="85%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>7. View All Issued Bus Passes</strong><br />
+      <sub>Tabular report of issued passes and cumulative revenue.</sub><br /><br />
+      <img src="Screenshots/s7.png" alt="Summary table of all issued bus passes and total revenue" width="85%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>8. Exit</strong><br />
+      <sub>Clean exit confirmation message on choosing option 7.</sub><br /><br />
+      <img src="Screenshots/s8.png" alt="Program exit screen with goodbye message" width="85%" />
     </td>
   </tr>
 </table>
